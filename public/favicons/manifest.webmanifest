@@ -8,8 +8,8 @@
   "theme_color": "#FF8C00",
   "lang": "pl",
   "icons": [
-    { "src": "/favicons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/favicons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/favicons/favicon.svg",  "sizes": "any",     "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/favicons/web-app-manifest-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicons/web-app-manifest-512x512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicons/favicon.svg",  "sizes": "any",     "type": "image/svg+xml", "purpose": "any" }
   ]
 }
