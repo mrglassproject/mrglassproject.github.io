@@ -71,6 +71,8 @@ function generateVoucherCode(): string {
 
 // ─── Generowanie SVG vouchera (przez Satori) ─────────────────────────────────
 
+let satoriInitialized = false;
+
 async function generateVoucherSvg(data: {
   recipientName: string;
   workshopTitle: string;
@@ -79,13 +81,20 @@ async function generateVoucherSvg(data: {
   validUntil:    string;
 }): Promise<string> {
   // Dynamiczny import — Satori jest duże, ładuj tylko gdy potrzebne
-  const { default: satori } = await import('satori');
+  // Wersja standalone: Workers nie pozwala kompilować WASM w locie, więc moduł ładujemy jawnie
+  const { default: satori, init: initSatori } = await import('satori/standalone');
+  if (!satoriInitialized) {
+    const layoutWasm = await import('satori/layout.wasm');
+    await initSatori(layoutWasm.default);
+    satoriInitialized = true;
+  }
 
   const svg = await satori(
     {
       type: 'div',
       props: {
         style: {
+          boxSizing:       'border-box',
           width:           '800px',
           height:          '450px',
           background:      'linear-gradient(135deg, #0A0A0B 0%, #1a1a1f 100%)',
