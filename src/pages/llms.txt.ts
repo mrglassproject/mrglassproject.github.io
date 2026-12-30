@@ -56,7 +56,7 @@ ${sortedWS.map(w => `### ${w.data.title}
 
 ## FAQ
 
-- [Najczęściej zadawane pytania](.../faq/): Informacje o zamówieniach, warsztatach, voucherach i rezerwacjach
+- [Najczęściej zadawane pytania](${SITE.finalUrl}/faq/): Informacje o zamówieniach, warsztatach, voucherach i rezerwacjach
 
 ## Klienci (wybrani)
 
